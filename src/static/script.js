@@ -85,7 +85,7 @@ async function run(i){
   const piece=slots[i].firstElementChild;
   /* thump: the next card comes loose and falls off */
   await move(tl,[rot(0),rot(-34)],260,'ease-out');await move(tl,[rot(-34),rot(3),rot(0)],170,'ease-in');
-  move(dash,[y(0),y(4),y(0)],200,'ease-out');set(piece,{zIndex:2,boxShadow:'0 18px 36px -12px rgb(46 27 18/.35)'});
+  move(dash,[y(0),y(4),y(0)],200,'ease-out');set(piece,{zIndex:2,boxShadow:'0 18px 36px -12px rgb(24 24 27/.35)'});
   await move(piece,[{transform:'none',opacity:1},{transform:'translateY(-12px) rotate(-3deg)',opacity:1,offset:.3},{transform:'translateY(40px) rotate(5deg)',opacity:1,offset:.6},{transform:'translateY(210px) rotate(16deg)',opacity:0}],760,'ease-in');
   await rest(260);
   /* after it */
