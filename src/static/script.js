@@ -17,7 +17,7 @@ $$('section').forEach(s=>watch.observe(s));
 
 /* Water. A beaver and its log rise and dive apart: he breaks the surface nose first and shoves the log up after him, and
    goes down head first, pulling the log under before his tail. All lengths are % of the thing that moves, so it holds at every size.
-   Each call returns the animations it started, his, the log's and the sprig's first. `deep` makes the front water solid, so nothing shows under the surface line. */
+   Each call returns the animations it started, his, the log's and the sprig's first. The water stays half clear, so both begin and end wholly below the floor. */
 const sway='cubic-bezier(.4,0,.6,1)';
 function splash(raft,at,delay,size=1){
   const dip=raft.parentElement,land=dip.parentElement,k=dip.offsetWidth/1440,w=parseFloat(getComputedStyle($('.bv',raft)).width)*.85*size,b=land.getBoundingClientRect().left;
@@ -34,16 +34,16 @@ function splash(raft,at,delay,size=1){
 }
 const parts=raft=>{const bv=$('.bv',raft),log=$('.log',raft),l=raft.getBoundingClientRect().left,w=parseFloat(getComputedStyle(bv).width);return{bv,log,w,nose:l+w*.72,mid:l+w+log.offsetWidth*.45}};
 function rise(raft){
-  const {bv,log,w,nose,mid}=parts(raft),o={duration:1350,fill:'both',easing:'linear'};
-  return[bv.animate([{transform:'translate(-14%,135%) rotate(-40deg)',easing:'cubic-bezier(.2,.6,.4,1)'},{transform:'translate(-3%,-10%) rotate(-17deg)',offset:.42,easing:sway},{transform:'translate(0,8%) rotate(4deg)',offset:.68,easing:sway},{transform:'translate(0,-3%) rotate(-1deg)',offset:.86,easing:sway},{transform:'none'}],o),
-    log.animate([{transform:'translateY(260%) rotate(9deg)',easing:'cubic-bezier(.2,.6,.4,1)'},{transform:'translateY(-9%) rotate(2.2deg)',offset:.45,easing:sway},{transform:'translateY(8%) rotate(-1.2deg)',offset:.7,easing:sway},{transform:'translateY(-4%)',offset:.87,easing:sway},{transform:'none'}],{...o,delay:150}),
-    log.animate([{scale:0},{scale:1}],{pseudoElement:'::after',duration:300,delay:620,fill:'both',easing:'ease-out'}),
-    ...splash(raft,nose,90),...splash(raft,mid,320,.8)];
+  const {bv,log,w,nose,mid}=parts(raft),o={duration:1700,fill:'both',easing:'linear'};
+  return[bv.animate([{transform:'translate(4%,300%) rotate(-58deg)',easing:'cubic-bezier(.2,.6,.4,1)'},{transform:'translate(-3%,-10%) rotate(-17deg)',offset:.54,easing:sway},{transform:'translate(0,8%) rotate(4deg)',offset:.75,easing:sway},{transform:'translate(0,-3%) rotate(-1deg)',offset:.89,easing:sway},{transform:'none'}],o),
+    log.animate([{transform:'translateY(480%) rotate(9deg)',easing:'cubic-bezier(.2,.6,.4,1)'},{transform:'translateY(-9%) rotate(2.2deg)',offset:.54,easing:sway},{transform:'translateY(8%) rotate(-1.2deg)',offset:.75,easing:sway},{transform:'translateY(-4%)',offset:.87,easing:sway},{transform:'none'}],{...o,delay:150}),
+    log.animate([{scale:0},{scale:1}],{pseudoElement:'::after',duration:300,delay:720,fill:'both',easing:'ease-out'}),
+    ...splash(raft,nose,160),...splash(raft,mid,430,.8)];
 }
 function dive(raft){
   const {bv,log,nose,mid}=parts(raft),o={fill:'both',easing:'linear'};
-  return[bv.animate([{transform:'none',easing:sway},{transform:'translate(-2%,-14%) rotate(-9deg)',offset:.24,easing:'cubic-bezier(.5,0,.8,.6)'},{transform:'translate(9%,24%) rotate(44deg)',offset:.62,easing:'linear'},{transform:'translate(20%,190%) rotate(66deg)'}],{...o,duration:960}),
-    log.animate([{transform:'none',easing:sway},{transform:'translateY(-5%) rotate(1deg)',offset:.3,easing:'cubic-bezier(.5,0,.9,.7)'},{transform:'translateY(280%) rotate(-9deg)'}],{...o,duration:700}),
+  return[bv.animate([{transform:'none',easing:sway},{transform:'translate(-2%,-14%) rotate(-9deg)',offset:.23,easing:'cubic-bezier(.5,0,.8,.6)'},{transform:'translate(9%,24%) rotate(44deg)',offset:.59,easing:'linear'},{transform:'translate(20%,250%) rotate(66deg)'}],{...o,duration:1010}),
+    log.animate([{transform:'none',easing:sway},{transform:'translateY(-5%) rotate(1deg)',offset:.25,easing:'cubic-bezier(.5,0,.9,.7)'},{transform:'translateY(480%) rotate(-9deg)'}],{...o,duration:850}),
     log.animate([{scale:1},{scale:0}],{pseudoElement:'::after',duration:140,delay:380,fill:'both',easing:'ease-in'}),
     ...splash(raft,mid,430,.8),...splash(raft,nose,470)];
 }
@@ -51,7 +51,7 @@ function dive(raft){
 /* Hero. The beaver thumps its tail and shakes a card loose, dives for the log that makes it, comes up behind the
    dashboard with the finished card, drops it in the gap and slaps it flat. Then the next card. It loops until paused. */
 const ico=n=>`<svg class="ico" aria-hidden="true"><use href="#${n}"/></svg>`;
-const hero=$('.hero'),build=$('#build'),raft=$('#raft'),pond=raft.closest('.land'),behind=$('#behind'),lean=$('.bv',behind),ghost=$('#ghost'),hold=$('#hold'),rig=$('#rig'),lid=$('#lid'),sitter=$('#sitter'),tl=$('.tl',sitter),dash=$('#dash'),play=$('#play');
+const hero=$('.hero'),build=$('#build'),raft=$('#raft'),behind=$('#behind'),lean=$('.bv',behind),ghost=$('#ghost'),hold=$('#hold'),rig=$('#rig'),lid=$('#lid'),sitter=$('#sitter'),tl=$('.tl',sitter),dash=$('#dash'),play=$('#play');
 const slots=$$('.slot',dash),lines=["Stat::make('Projects', 12)","Stat::make('Tasks done', 7)","Stat::make('Budget', $budget)"];
 const active=new Set();let paused=false;
 const halted=()=>paused||!hero.live||document.hidden;
@@ -90,15 +90,15 @@ async function run(i){
   await rest(260);
   /* after it */
   lid.classList.add('shut');
-  pond.classList.add('deep');const gone=move(sitter,[y(0),y(-10),y(260)],520,'ease-in').then(()=>set(sitter,{visibility:'hidden'}));
+  const gone=move(sitter,[y(0),y(-10),y(260)],520,'ease-in').then(()=>set(sitter,{visibility:'hidden'}));
   await rest(444);
   /* its line arrives on the water */
   $('#raftlog').textContent=lines[i];set(raft,{visibility:'visible'});
   const push=move(raft,[{transform:'translateX(var(--trip))'},{transform:'none'}],2700,'cubic-bezier(.5,.05,.4,1)');
-  await Promise.all([gone,water(rise(raft))]);pond.classList.remove('deep');await push;
+  await Promise.all([gone,water(rise(raft))]);await push;
   await rest(650);
-  pond.classList.add('deep');const down=water(dive(raft),()=>set(raft,{visibility:'hidden'}));
-  await rest(656);
+  const down=water(dive(raft),()=>set(raft,{visibility:'hidden'}));
+  await rest(880);
   /* up behind the dashboard, card in hand */
   place(i);ghost.innerHTML=piece.innerHTML;set([piece,rig,ghost],{transform:'none'});
   const up=piece.getBoundingClientRect().top-ghost.getBoundingClientRect().top;
@@ -106,7 +106,7 @@ async function run(i){
   const side=slots[i].offsetWidth/2-px(lean,'width')*.17,grip=46,out=Math.atan2(side,grip);
   hold.classList.add('shut');set([behind,rig],y(340));set(ghost,{visibility:''});arms.forEach(el=>set(el,{height:Math.hypot(side,grip)+16+'px',...bent(el,out)}));
   set([behind,hold],{visibility:'visible'});
-  await Promise.all([down,move([behind,rig],[y(340),y(0)],800)]);pond.classList.remove('deep');await rest(420);
+  await Promise.all([down,move([behind,rig],[y(340),y(0)],800)]);await rest(420);
   /* let go: the paws open and the card falls into its gap, bounces once and lies a little proud of it */
   hold.classList.remove('shut');
   const open=swing([out,out+.12],130,'ease-out').then(()=>swing([out+.12,.44,.5],620,'ease-in-out'));
@@ -143,7 +143,7 @@ hero.onlive=sync;document.addEventListener('visibilitychange',sync);
 play.onclick=()=>{paused=!paused;play.textContent=paused?'Play':'Pause';play.setAttribute('aria-label',play.textContent+' the animation');hero.classList.toggle('still',paused);sync()};
 
 /* How it works. The picked line crosses the water and wets what it becomes. */
-const keys=['name','status','budget','rows'],three=$('#three'),tug=$('#tug'),pool=tug.closest('.land'),how=$('.how');
+const keys=['name','status','budget','rows'],three=$('#three'),tug=$('#tug'),how=$('.how');
 const notes={rows:'query() runs on your server. Only the current page of records reaches the browser.',name:'label() names the column. sortable() lets people sort by it.',status:'One badge() call becomes one flag in the JSON and a badge in every row.',budget:"money('USD') formats the number on your server, so the browser only has to show it."};
 let k='name',held=false,trip=0,busy=null,swim=null;
 /* One rise or dive at a time; a new pick waits for it. */
@@ -164,10 +164,10 @@ async function pick(n,go=true){
   await swim?.finished.catch(()=>{});if(t===trip){land();tug.dataset.k=''}
 }
 async function ferry(label){
-  pool.classList.add('deep');if(swim){swim.commitStyles();swim.cancel()}
+  if(swim){swim.commitStyles();swim.cancel()}
   const down=await surf(dive(tug));
   label();tug.dataset.k=k;tug.style.transform='';swim=tug.animate([{transform:'translateX(var(--trip))'},{transform:'none'}],{duration:1900,easing:'cubic-bezier(.5,.05,.4,1)'});
-  down.forEach(a=>a.cancel());surf(rise(tug)).then(up=>{up.forEach(a=>a.cancel());pool.classList.remove('deep')});
+  down.forEach(a=>a.cancel());surf(rise(tug)).then(up=>{up.forEach(a=>a.cancel())});
 }
 $$('.src button').forEach(b=>b.onclick=()=>{held=true;$('#note').setAttribute('aria-live','polite');pick(b.dataset.k)});
 pick('name',false);

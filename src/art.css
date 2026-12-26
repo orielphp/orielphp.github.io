@@ -6,7 +6,7 @@
 .l,.ts,.h,.g,.lo,.lb,.ld,.ho{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .l{stroke:var(--bark);stroke-width:4}.ts{stroke:var(--bark);stroke-width:3}.h{stroke:var(--brown);stroke-width:4}.g{stroke:var(--tan);stroke-width:3}
 .lo{stroke:var(--bark)}.lb{stroke:var(--brown)}.ld{stroke:var(--deep)}.ho{stroke:var(--bark);stroke-width:6}
-.wa{fill:var(--water)}.over .wa{opacity:.72;transition:opacity .5s}.deep .over .wa{opacity:1;transition-duration:.12s}.wl,.wc{fill:none;stroke:var(--deepwater);stroke-width:5;stroke-linecap:round}.wc{opacity:.16}
+.wa{fill:var(--water)}.over .wa{opacity:.72}.wl,.wc{fill:none;stroke:var(--deepwater);stroke-width:5;stroke-linecap:round}.wc{opacity:.16}
 .gr{fill:none;stroke:var(--bark);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.thin{stroke-width:4}.cu{fill:var(--cream);stroke:var(--bark);stroke-width:5;stroke-linejoin:round}
 .wo{fill:var(--wood);stroke:var(--bark);stroke-linejoin:round}.hi{fill:none;stroke:var(--brown);stroke-width:6;stroke-linecap:round}.gn{fill:none;stroke:var(--bark);stroke-width:2.5;stroke-linecap:round}.rg{fill:none;stroke:var(--tan);stroke-width:3.5;stroke-linecap:round}
 .lf{fill:var(--leaf);stroke:var(--bark);stroke-width:4;stroke-linejoin:round}.l2{fill:var(--leaf2)}.lv{fill:none;stroke:var(--bark);stroke-width:2.5;stroke-linecap:round}

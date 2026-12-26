@@ -20,7 +20,7 @@ def pond(n,x0,x1,d,m=150,front=False):
     body=wave+f'V{d+20}H{x0-80}Z'
     c=f'pc{n}{"f" if front else ""}'
     o=f'<svg class="art pond{" over" if front else ""}" viewBox="0 -4 1440 {d+12}" aria-hidden="true"><clipPath id="{c}"><path d="{basin}Z"/></clipPath><g clip-path="url(#{c})"><path class="wa drift" d="{body}"/>'
-    w=600 if n=='w' else x1-x0
+    w=740 if n=='w' else x1-x0
     if front:
         cur=''.join(f'<path class="wc" d="M{x1-w+w*a:.0f} {d*b:.0f}q10-6 20 0t20 0{"t20 0t20 0" if i%2 else ""}"/>' for i,(a,b) in enumerate(((.2,.55),(.42,.76),(.64,.5),(.76,.7))))
         o+=cur

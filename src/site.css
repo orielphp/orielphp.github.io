@@ -45,7 +45,7 @@ section{position:relative;padding-top:var(--s6);overflow-x:clip}
   background:{{log-l}} left/auto 100% no-repeat,{{log-r}} right/auto 100% no-repeat,{{log-m}} left/auto 100% repeat-x content-box,
   {{log-m}} 60px/auto 100% repeat-x content-box} /* the second copy covers the hairline Safari leaves between two tiles */
 .log>span{padding:0 2px 0 8px}
-.ground{height:var(--w);background:var(--bark);position:relative}
+.ground{height:var(--w);background:var(--bark)}
 
 /* Oriel's default interface */
 .ui{font-size:var(--ui);line-height:1.43;color:var(--u-ink)}
@@ -81,7 +81,7 @@ button.ub{cursor:pointer;position:relative;transition:background var(--quick)}bu
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) var(--dw);gap:var(--s4);position:relative;z-index:2;pointer-events:none}.hero .wrap>*{pointer-events:auto}
 .say{padding-top:44px}
 .build{--e:288px;--ah:100px;--sh:130px;position:relative;padding-top:var(--e)}
-.dash{position:relative;z-index:1;background:#fff;border:1px solid var(--u-line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;padding:18px 18px 20px;display:grid;gap:12px}
+.dash{position:relative;z-index:1;background:#fff;border:1px solid var(--u-line);border-radius:var(--r) var(--r) 0 var(--r);padding:18px 18px 20px;display:grid;gap:12px}
 .dhead{display:flex;justify-content:space-between;align-items:center;height:46px}.dhead b{font-size:19px;letter-spacing:-.01em}.dhead p{font-size:13px}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .build .row3{height:var(--sh)}.build .row2>.card{padding:13px 15px 0;height:230px}
@@ -100,12 +100,13 @@ button.ub{cursor:pointer;position:relative;transition:background var(--quick)}bu
 /* One beaver: the page starts with the one on the dashboard and an empty pond. */
 .behind,#hold,.hero .raft{visibility:hidden}
 .sitter{position:absolute;left:14%;top:calc(var(--e) - 235px);width:326px}
-.land{position:relative}.hero .land{margin-top:0;z-index:1}#pond1 .raft .log::after{width:36px;height:34px;bottom:calc(100% - 6px)}
-/* The hero pond lies between --l and --r, the tops of its banks. The water is one long drawing hung from its right bank, and .shore is
-   the left bank, laid over it, so the pond takes any width. --s is the scale and --rw the raft with its longest line. */
-.solo{display:none}#pond1{container-type:inline-size;--s:1;--rw:438px;--far:190px;--l:max(50cqw - 620px,var(--gut));--r:calc(min(50cqw + 620px,100cqw - var(--gut)) - var(--dw) - 20px)}
+.land{position:relative}.hero .land{margin-top:-2px;z-index:3}#pond1 .raft .log::after{width:36px;height:34px;bottom:calc(100% - 6px)}
+/* The hero pond lies between --l and --r, the tops of its banks, and runs under the left third of the dashboard. The water is one long
+   drawing hung from its right bank, and .shore is the left bank, laid over it, so the pond takes any width. --s is the scale, --rw the
+   raft with its longest line and --tip how far short of --r the log comes to rest, which is just before the dashboard. */
+.solo{display:none}#pond1{container-type:inline-size;--s:1;--rw:438px;--far:190px;--l:max(50cqw - 620px,var(--gut));--tip:calc(var(--dw)/3 + 12px);--r:calc(min(50cqw + 620px,100cqw - var(--gut)) - var(--dw)*2/3)}
 #pond1 .pond{width:calc(1440px*var(--s));margin-left:calc(var(--r) - 660px*var(--s))}#pond1 .shore{position:absolute;top:0;left:var(--l);margin:0;z-index:4}
-#pond1 .raft{--trip:calc(-1*min(var(--far),var(--r) - var(--l) - 54px*var(--s) - 4px - var(--rw)));right:calc(807px*var(--s) + 6px);bottom:calc(100% - 26px)}#pond1 .raft .bv{width:172px;margin:0 -9px -12px 0}#pond1 .raft .log{--h:42px;font-size:12px}#pond1 .raft .log::after{right:68px}
+#pond1 .raft{--trip:calc(-1*min(var(--far),var(--r) - var(--l) - var(--tip) - 27px*var(--s) + 2px - var(--rw)));right:calc(780px*var(--s) + var(--tip));bottom:calc(100% - 26px)}#pond1 .raft .bv{width:172px;margin:0 -9px -12px 0}#pond1 .raft .log{--h:42px;font-size:12px}#pond1 .raft .log::after{right:68px}
 .pond{width:1440px;margin-left:calc(50% - 720px);pointer-events:none}.pond.over{position:absolute;top:0;left:0;z-index:2}
 /* A raft is placed from its pond's left edge, and cut to the air above the ground and the water in the basin. */
 .dip{position:absolute;top:0;left:0;z-index:1;clip-path:var(--dip)}
@@ -195,8 +196,8 @@ footer .brand{margin:0 12px 0 0;font-weight:400}footer .brand:hover{text-decorat
 /* Narrower than this the raft and a fair push no longer fit in a pond left of the dashboard, so the hero stacks. */
 @media(max-width:1240px){
   .hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.build{width:100%;max-width:660px;margin-inline:auto;margin-top:-6px}.say{padding-top:var(--s3)}
-  #pond1{--s:.8333;--rw:474px;--half:min(392px,50cqw - var(--gut));--l:calc(50cqw - var(--half));--r:calc(50cqw + var(--half))}#pond1 .raft{bottom:calc(100% - 28px)}#pond1 .raft .bv{width:180px;margin:0 -12px -13px 0}#pond1 .raft .log{--h:46px;font-size:13px}#pond1 .raft .log::after{right:88px}
-  .hero{padding-bottom:44px}.hero .land{margin-top:72px}.dash{border-bottom:1px solid var(--u-line);border-radius:var(--r)}.play{top:108px}
+  #pond1{--s:.8333;--tip:calc(27px*var(--s) + 6px);--rw:474px;--half:min(392px,50cqw - var(--gut));--l:calc(50cqw - var(--half));--r:calc(50cqw + var(--half))}#pond1 .raft{bottom:calc(100% - 28px)}#pond1 .raft .bv{width:180px;margin:0 -12px -13px 0}#pond1 .raft .log{--h:46px;font-size:13px}#pond1 .raft .log::after{right:88px}
+  .hero{padding-bottom:44px}.hero .land{margin-top:72px}.dash{border-radius:var(--r)}.play{top:108px}
 }
 @media(max-width:1180px){
   .how .land{padding-bottom:28px}.bank{top:auto;bottom:-4px}}
