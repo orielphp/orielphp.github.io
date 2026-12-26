@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Oriel: server driven UI for Laravel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Oriel is a server driven UI framework for Laravel. Describe tables, forms and dashboards in PHP classes and get a finished Vue interface without writing the Vue for it.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="{{site}}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Oriel"><meta property="og:url" content="{{site}}">
+<meta property="og:title" content="Oriel: server driven UI for Laravel">
+<meta property="og:description" content="Describe tables, forms and dashboards in PHP classes and get a finished Vue interface without writing the Vue for it.">
+<meta property="og:image" content="{{site}}social.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stay in PHP. Ship the whole screen. A cartoon beaver swims along, pushing a log with a line of PHP on it.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Oriel: server driven UI for Laravel">
+<meta name="twitter:description" content="Describe tables, forms and dashboards in PHP classes and get a finished Vue interface without writing the Vue for it.">
+<meta name="twitter:image" content="{{site}}social.png">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Instrument+Sans:wght@400..700&family=Reddit+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<noscript><style>.play,#copy,.burger{display:none!important}.nav nav{display:flex!important;position:static;height:auto;flex-flow:row wrap;padding:0}.nav .wrap{height:auto!important;min-height:76px;flex-wrap:wrap}.nav nav a{font:500 16px/1 var(--text);padding:10px;border:0}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M16 7h6v6M22 7l-8.500 8.500-5-5L2 17"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M2 5h20M6 12h12M9 19h6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="m21.700 18-8-14a2 2 0 0 0-3.500 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.700-3M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</defs></svg>
+
+<header class="nav"><div class="wrap">
+<a class="brand" href="#top" aria-label="Oriel, back to top">{{b:mark}}Oriel</a>
+<nav aria-label="Main" id="menu"><a href="{{docs}}/introduction/overview">Docs</a><a href="#components">Components</a><a href="#generators">Generators</a><a href="#filament">From Filament</a><a href="{{gh}}">GitHub</a></nav>
+<a class="btn small" href="{{docs}}/introduction/installation">Get started</a>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="vh">Menu</span><i></i></button>
+</div></header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<div class="say"><h1>Stay in PHP. Ship the whole screen.</h1>
+<p class="lede">Oriel is a server driven UI framework for Laravel. You describe tables, forms and dashboards in PHP classes, and you get a finished Vue interface without writing the Vue for it.</p>
+<div class="acts"><a class="btn" href="{{docs}}/introduction/installation">Get started</a><a class="btn quiet" href="#how">See how it works</a></div></div>
+<div class="build" id="build">
+<div class="under" aria-hidden="true"><div class="behind" id="behind">{{b:lean}}</div></div>
+<div class="dash ui" id="dash">
+<div class="dhead"><div><b>Team Dashboard</b><p class="muted">Everything your team is working on.</p></div><span class="ub">View projects</span></div>
+<div class="row3"><div class="slot"><div class="card stat"><p class="muted">Projects</p><p class="n">12</p><p class="d">In the workspace</p></div></div>
+<div class="slot"><div class="card stat">{{stat}}</div></div>
+<div class="slot"><div class="card stat"><p class="muted">Budget</p><p class="n">$355,500</p><p class="d">Across active projects</p></div></div></div>
+<div class="row2"><div class="card"><b>Projects created</b><p class="muted">The last six months.</p>{{chart}}</div>
+<div class="card tcard"><table><thead><tr><th>Project {{sort}}</th><th>Status</th></tr></thead><tbody><tr><td>Wire protocol v2</td><td><span class="badge">Active</span></td></tr><tr><td>Renderer audit</td><td><span class="badge">Planned</span></td></tr><tr><td>Docs refresh</td><td><span class="badge">Active</span></td></tr><tr><td>Label printer</td><td><span class="badge">Done</span></td></tr></tbody></table><p class="muted pg">Showing 1 to 4 of 12 results</p></div></div>
+</div>
+<div class="front" aria-hidden="true"><div class="lid" id="hold"><div id="rig"><i class="arm l"></i><i class="arm r"></i><div class="card stat ui" id="ghost">{{stat}}</div><i class="arm l over">{{paw}}</i><i class="arm r over">{{paw}}</i></div></div><div class="lid" id="lid"><div class="sitter" id="sitter">{{b:sit}}</div></div></div>
+</div></div>
+<div class="land" id="pond1"><div class="duo">{{pondw}}</div><div class="solo">{{pond1}}</div><div class="pond dip" style="--dip:{{dipw}};--solo:{{dip1}};aspect-ratio:1440/128" aria-hidden="true"><div class="raft" id="raft">{{b:swim}}<div class="log"><span id="raftlog">Stat::make('Tasks done', 7)</span></div></div></div><div class="duo">{{pondwf}}</div><div class="solo">{{pond1f}}</div>
+<button type="button" class="play" id="play" aria-label="Pause the animation">Pause</button></div>
+</section>
+
+<section class="how" id="how">
+<div class="wrap"><div class="head"><h2>You write the line. The beaver does the hauling.</h2>
+<p class="lede">Your PHP describes the screen. Oriel sends that description through Inertia as JSON, and its Vue renderer draws the real thing. Pick a line of PHP and see where it ends up.</p></div>
+<div class="three" id="three">
+<div class="code php"><h3>You write PHP</h3><div class="src"><span>Table::make('projects')</span><button type="button" data-k="rows">  -&gt;query(Project::query())</button><span>  -&gt;columns([</span><button type="button" data-k="name">    TextColumn::make('name')
+      -&gt;label('Project')
+      -&gt;sortable(),</button><button type="button" data-k="status">    TextColumn::make('status')
+      -&gt;label('Status')
+      -&gt;badge(),</button><button type="button" data-k="budget">    TextColumn::make('budget')
+      -&gt;label('Budget')
+      -&gt;money('USD')
+      -&gt;alignEnd()
+      -&gt;sortable(),</button><span>  ])</span></div></div>
+<div class="code json"><h3>Oriel sends JSON</h3><div class="src"><span>"columns": [</span><span data-k="name">  { "key": "name",
+    "label": "Project",
+    "sortable": true },</span><span data-k="status">  { "key": "status",
+    "label": "Status",
+    "badge": true },</span><span data-k="budget">  { "key": "budget",
+    "label": "Budget",
+    "sortable": true,
+    "align": "end" } ],</span><span data-k="rows">"rows": [
+  { "name": "Wire protocol v2",
+    "status": "active",
+    "budget": "$48,000.00" },</span></div></div>
+<div class="card ui scr"><h3>Vue draws the screen</h3>
+<table class="pick"><thead><tr><th data-k="name">Project {{sort}}</th><th data-k="status">Status</th><th data-k="budget">Budget {{sort}}</th></tr></thead><tbody><tr><td data-k="name">Wire protocol v2</td><td data-k="status"><span class="badge">active</span></td><td data-k="budget">$48,000.00</td></tr><tr><td data-k="name">Renderer audit</td><td data-k="status"><span class="badge">planned</span></td><td data-k="budget">$12,500.00</td></tr><tr><td data-k="name">Docs refresh</td><td data-k="status"><span class="badge">active</span></td><td data-k="budget">$9,800.00</td></tr><tr><td data-k="name">Label printer</td><td data-k="status"><span class="badge">done</span></td><td data-k="budget">$3,150.00</td></tr></tbody></table>
+<p class="note" id="note"></p><a class="more" href="{{docs}}/advanced/wire-protocol">Read how the JSON works</a></div>
+</div></div>
+<div class="land" id="pond2"><div class="wide">{{pond2}}</div><div class="slim">{{pondn}}</div><div class="pond dip" style="--dip:{{dip2}};--slim:{{dipn}};aspect-ratio:1440/130" aria-hidden="true"><div class="raft" id="tug">{{b:swim}}<div class="log"><span id="tuglog">"key": "name"</span></div></div></div><div class="wide">{{pond2f}}</div><div class="slim">{{pondnf}}</div><p class="bank bl">Your server</p><p class="bank br">The browser</p></div>
+</section>
+
+<section class="comps" id="components"><div class="wrap">
+<div class="head"><h2>The parts most apps need, cut to size.</h2>
+<p class="lede">You describe each one in PHP. These are small replicas, so try the search, the form and the buttons. Only the beaver bites.</p></div>
+<div class="grid">
+<article class="w7"><div class="spec card ui"><div class="bar"><div class="box"><input id="q" type="search" placeholder="Search" aria-label="Search users"></div><div class="filter"><button type="button" id="fbtn" aria-label="Filters" aria-expanded="false" aria-controls="fpop"><svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg></button><span class="count" id="fcount">1</span>
+<div class="pop" id="fpop" hidden><b>Role</b><label><input type="checkbox" id="f-admin" value="admin" checked>Admin</label><label><input type="checkbox" id="f-member" value="member">Member</label></div></div></div>
+<div class="chips" id="chips"><span class="chip">Role: Admin</span></div>
+<table><thead><tr><th>Name {{sort}}</th><th>Role</th><th>Registered {{sort}}</th></tr></thead><tbody id="users"><tr><td>Hedy Lamarr</td><td><span class="badge">admin</span></td><td>Jan 9, 2026</td></tr><tr><td>Olive Owner</td><td><span class="badge">admin</span></td><td>Nov 13, 2025</td></tr><tr><td>Ada Lovelace</td><td><span class="badge">admin</span></td><td>Feb 6, 2026</td></tr><tr><td>Grace Hopper</td><td><span class="badge">admin</span></td><td>May 3, 2026</td></tr></tbody></table>
+<div class="foot"><p class="muted" id="total">Showing 1 to 4 of 4 results</p><p class="muted rpp">Rows per page <span class="sel">10 <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></span></p></div></div>
+<h3>Tables</h3><p>Start from an Eloquent query. People can search, sort, filter and group the rows, drag them into order and edit cells in place.</p><a class="more" href="{{docs}}/tables/overview">Read the tables docs</a></article>
+<article class="w5"><div class="perch">{{b:log}}<form class="spec card ui" id="contact" novalidate>
+<div class="field"><label for="c-name">Your name <i>*</i></label><div class="box"><input id="c-name" type="text" value="Ada Lovelace" autocomplete="off"></div></div>
+<div class="field bad"><label for="c-email">Email address <i>*</i></label><div class="box"><span class="pre"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><input id="c-email" type="email" placeholder="ada@example.com" autocomplete="off" aria-describedby="c-err c-help"></div><p class="muted" id="c-help">We will only use this to reply.</p><p class="err" id="c-err" role="alert">The email address field is required.</p></div>
+<div class="field"><span class="lab">Topic <i>*</i></span><span class="box sel2">Support <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></span></div>
+<div class="sendrow"><button class="ub" type="submit">Send message</button><p class="ok" id="sent" role="status" hidden><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>Message sent</p></div></form></div>
+<h3>Forms</h3><p>Text inputs, selects, file uploads, repeaters and more. Your Laravel form request validates them, and each error appears under its field.</p><a class="more" href="{{docs}}/forms/overview">Read the forms docs</a></article>
+<article class="w5"><div class="spec ui ask" id="ask"><div class="dialog" role="group" aria-labelledby="dt"><div><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg></span><p class="title" id="dt">Reset demo data?</p><p class="muted">This permanently clears the demo records and cannot be undone.</p></div><div class="end"><button type="button" class="ub out" data-go="shut">Keep data</button><button type="button" class="ub red" data-go="done">Reset</button></div></div></div>
+<h3>Modals and actions</h3><p>Ask for confirmation, or collect input in a form or a step by step wizard. Then show a notification with the result.</p><a class="more" href="{{docs}}/actions/overview">Read the actions docs</a></article>
+<article class="w7"><div class="spec card ui"><div class="row3"><div class="card stat"><p class="muted">Projects</p><p class="n">12</p></div><div class="card stat"><p class="muted">Tasks done</p><p class="n">7</p></div><div class="card stat"><p class="muted">Budget</p><p class="n">$355,500</p></div></div>
+<div class="card big"><b>Projects created</b><p class="muted">The last six months.</p>{{chart}}</div></div>
+<h3>Dashboards and widgets</h3><p>Put stats, sparklines and charts on their own page, or show them above a table.</p><a class="more" href="{{docs}}/widgets/dashboards">Read the dashboards docs</a></article>
+</div></div>
+</section>
+
+<section class="gens" id="generators"><div class="wrap">
+<div class="head"><h2>One artisan command, one neat stack of files.</h2>
+<p class="lede">With <code>--generate</code>, the command reads your model's database table and writes the form fields and table columns for you. You keep the interesting part. The beaver keeps the bark.</p></div>
+<div class="yard"><div class="cmds" id="cmds" role="group" aria-label="Generator commands"><button type="button" data-i="0" aria-pressed="true"><code>php artisan make:oriel-resource Post <span>--generate</span></code>A resource with its pages and form requests</button><button type="button" data-i="1" aria-pressed="false"><code>php artisan make:oriel-relation-manager PostResource comments title <span>--generate</span></code>A table of related records for the edit page</button><button type="button" data-i="2" aria-pressed="false"><code>php artisan make:oriel-page Settings</code>An empty page for you to fill</button><button type="button" data-i="3" aria-pressed="false"><code>php artisan make:oriel-cluster Settings</code>One menu item for pages that belong together</button><button type="button" data-i="4" aria-pressed="false"><code>php artisan make:oriel-exporter Post <span>--generate</span></code>Exports records to CSV and XLSX files</button><button type="button" data-i="5" aria-pressed="false"><code>php artisan make:oriel-importer Post <span>--generate</span></code>Imports records from a CSV file</button></div>
+<ul class="pile" id="pile" aria-live="polite" aria-label="Files this command writes"><li class="log"><span>PostResource<small>app/Resources</small></span></li><li class="log"><span>ListPosts<small>app/Resources/Pages</small></span></li><li class="log"><span>CreatePost<small>app/Resources/Pages</small></span></li><li class="log"><span>EditPost<small>app/Resources/Pages</small></span></li><li class="log"><span>StorePostRequest<small>app/Http/Requests</small></span></li><li class="log"><span>UpdatePostRequest<small>app/Http/Requests</small></span></li></ul>
+<div class="tree" id="tree">{{b:gnaw}}{{trunk}}</div></div></div>
+<div class="ground"></div><div class="wrap"><a class="more" href="{{docs}}/introduction/generators">Read the generators docs</a></div>
+</section>
+
+<section class="agent" id="agent"><div class="wrap">
+<div class="head"><h2>Set up with your coding agent</h2><p class="lede">Paste this prompt into your coding agent at the root of your app. The agent reads the docs, installs the PHP and Vue packages and sets up your first page. If a step fails, it stops and tells you.</p>
+<button class="btn" type="button" id="copy">Copy the prompt</button><span class="vh" role="status" id="copied"></span></div>
+<div class="sheet">{{b:peek}}<i class="hand">{{paw}}</i><i class="hand h2">{{paw}}</i><div class="card letter"><ol id="prompt">{{prompt}}</ol></div></div>
+</div></section>
+
+<section class="fil" id="filament"><div class="wrap">
+<div class="head"><h2>Moving in from Filament? <span style="white-space:nowrap">Come on in, folks.</span></h2>
+<p class="lede">Oriel's PHP API is modeled on Filament v5, so most of what you know still applies. Underneath, it runs on Inertia and Vue instead of Livewire and Blade.</p>
+<a class="btn" href="{{docs}}/introduction/coming-from-filament">See what carries over</a></div>
+<div class="scene" aria-hidden="true"><div class="arrive">{{b:case}}{{b:case}}</div><div class="lodge">{{b:wave}}{{lodge}}</div></div></div>
+<div class="ground"></div>
+<div class="wrap two"><div><h3>Pack these</h3><ul><li>Components you create with <code>make()</code>, and setters with the names you know.</li><li>Closures that receive <code>$get</code>, <code>$set</code>, <code>$record</code> and <code>$state</code>.</li><li>Resources with list, create, edit and view pages, plus relation managers.</li></ul></div>
+<div><h3>Leave these behind</h3><ul><li>Livewire components and Blade views. Custom components are written in Vue.</li><li>The <code>Panel</code> class. Laravel's routes, middleware and policies do its job.</li></ul></div></div>
+</section>
+
+<section class="close"><div class="wrap"><div class="head"><h2>Start with one route. Then put your feet up.</h2>
+<p class="lede">Oriel pages live beside your ordinary Inertia pages, so you can try it on one screen and leave the rest alone. Oriel is still pre 1.0 and the PHP API can change between releases, so pin your version.</p>
+<div class="acts"><a class="btn" href="{{docs}}/introduction/installation">Get started</a><a class="btn quiet" href="{{docs}}/introduction/overview">Read the docs</a></div></div></div>
+<div class="land" id="pond3"><div class="wide">{{pond3}}</div><div class="slim">{{pondm}}</div><div class="nap">{{b:float}}</div><div class="wide">{{pond3f}}</div><div class="slim">{{pondmf}}</div></div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top" aria-label="Oriel, back to top">{{b:mark}}Oriel</a><a href="{{docs}}/introduction/overview">Docs</a><a href="{{docs}}/introduction/coming-from-filament">From Filament</a><a href="{{gh}}">PHP package on GitHub</a><a href="{{ghv}}">Vue renderer on GitHub</a><p>MIT license.</p></div></footer>
+<script src="script.js"></script>
+</body>
+</html>
