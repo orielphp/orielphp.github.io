@@ -101,9 +101,11 @@ button.ub{cursor:pointer;position:relative;transition:background var(--quick)}bu
 .behind,#hold,.hero .raft{visibility:hidden}
 .sitter{position:absolute;left:14%;top:calc(var(--e) - 235px);width:326px}
 .land{position:relative}.hero .land{margin-top:0;z-index:1}#pond1 .raft .log::after{width:36px;height:34px;bottom:calc(100% - 6px)}
-/* Beside the headline the pond is hung from the dashboard's left edge: its right bank closes 20px short of it, its left one is off screen. */
-.solo{display:none}#pond1 .pond{margin-left:calc(min(50% + 620px,100% - var(--gut)) - var(--dw) - 680px)}
-#pond1 .raft{--trip:calc(-1*clamp(80px,min(50vw + 620px,100vw - var(--gut)) - var(--dw) - 522px,190px));left:auto;right:831px;bottom:calc(100% - 27px)}#pond1 .raft .bv{width:190px;margin:0 -10px -13px 0}#pond1 .raft .log{--h:44px;font-size:12.500px}#pond1 .raft .log::after{right:72px}
+/* The hero pond lies between --l and --r, the tops of its banks. The water is one long drawing hung from its right bank, and .shore is
+   the left bank, laid over it, so the pond takes any width. --s is the scale and --rw the raft with its longest line. */
+.solo{display:none}#pond1{container-type:inline-size;--s:1;--rw:438px;--far:190px;--l:max(50cqw - 620px,var(--gut));--r:calc(min(50cqw + 620px,100cqw - var(--gut)) - var(--dw) - 20px)}
+#pond1 .pond{width:calc(1440px*var(--s));margin-left:calc(var(--r) - 660px*var(--s))}#pond1 .shore{position:absolute;top:0;left:var(--l);margin:0;z-index:4}
+#pond1 .raft{--trip:calc(-1*min(var(--far),var(--r) - var(--l) - 54px*var(--s) - 4px - var(--rw)));right:calc(807px*var(--s) + 6px);bottom:calc(100% - 26px)}#pond1 .raft .bv{width:172px;margin:0 -9px -12px 0}#pond1 .raft .log{--h:42px;font-size:12px}#pond1 .raft .log::after{right:68px}
 .pond{width:1440px;margin-left:calc(50% - 720px);pointer-events:none}.pond.over{position:absolute;top:0;left:0;z-index:2}
 /* A raft is placed from its pond's left edge, and cut to the air above the ground and the water in the basin. */
 .dip{position:absolute;top:0;left:0;z-index:1;clip-path:var(--dip)}
@@ -190,12 +192,13 @@ footer .brand{margin:0 12px 0 0;font-weight:400}footer .brand:hover{text-decorat
 @media(max-width:1400px){.hero{--dw:580px}.hero .wrap{gap:var(--s3)}.build .stat{padding-inline:12px}}
 @media(max-width:1240px) and (min-width:1021px){.stat{padding-inline:12px}.tree .bv{right:56px;width:280px}.yard{grid-template-columns:minmax(0,400px) 290px minmax(0,1fr);column-gap:var(--s3)}.three{gap:14px}.three>*{padding:16px}.src{font-size:12.500px}.scr{font-size:13px}.pick td,.pick th{padding-inline:5px}.perch .bv{width:180px}}
 @media(max-width:1240px){#pond3 .pond{width:1100px;margin-left:calc(50% - 560px)}.nap{--go:95px;left:calc(50% - 60px);width:360px;bottom:calc(100% - 53px)}}
-/* Narrower than this the raft and its push no longer fit left of the dashboard, so the hero stacks. */
-@media(max-width:1180px){
+/* Narrower than this the raft and a fair push no longer fit in a pond left of the dashboard, so the hero stacks. */
+@media(max-width:1240px){
   .hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.build{width:100%;max-width:660px;margin-inline:auto;margin-top:-6px}.say{padding-top:var(--s3)}
-  .solo{display:block}.duo{display:none}#pond1 .dip{clip-path:var(--solo)}
-  #pond1 .pond{width:1200px;margin-left:calc(50% - 416px)}#pond1 .raft{--trip:-190px;left:288px;right:auto;bottom:calc(100% - 28px)}#pond1 .raft .bv{width:180px;margin:0 -12px -13px 0}#pond1 .raft .log{--h:46px;font-size:13px}#pond1 .raft .log::after{right:88px}
+  #pond1{--s:.8333;--rw:474px;--half:min(392px,50cqw - var(--gut));--l:calc(50cqw - var(--half));--r:calc(50cqw + var(--half))}#pond1 .raft{bottom:calc(100% - 28px)}#pond1 .raft .bv{width:180px;margin:0 -12px -13px 0}#pond1 .raft .log{--h:46px;font-size:13px}#pond1 .raft .log::after{right:88px}
   .hero{padding-bottom:44px}.hero .land{margin-top:72px}.dash{border-bottom:1px solid var(--u-line);border-radius:var(--r)}.play{top:108px}
+}
+@media(max-width:1180px){
   .how .land{padding-bottom:28px}.bank{top:auto;bottom:-4px}}
 @media(max-width:1020px){
   .burger{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer}
@@ -221,7 +224,7 @@ footer .brand{margin:0 12px 0 0;font-weight:400}footer .brand:hover{text-decorat
   .build{--k:.75;--up:38px}.arm{width:28px;margin-left:-14px;border-width:4px}.arm::before{top:-5px;left:-5px;width:30px;height:30px}.arm .bv{width:33px;left:-6px;bottom:-22px}#ghost{top:calc(var(--e) - var(--sh) - 4px)}
   .sitter{width:290px;top:calc(var(--e) - 209px)}
   .pond{width:900px;margin-left:calc(50% - 450px)}
-  #pond1 .pond{width:940px;margin-left:calc(50% - 323px)}#pond1 .raft{--trip:-66px;left:168px;bottom:calc(100% - 23px)}#pond1 .raft .bv{width:104px;margin:0 -6px -4px 0}#pond1 .raft .log{--h:38px;font-size:11px}.raft .log{--h:40px;font-size:11px}
+  #pond1{--s:.653;--rw:356px;--far:120px;--half:min(307px,50cqw - var(--gut))}#pond1 .raft{bottom:calc(100% - 23px)}#pond1 .raft .bv{width:104px;margin:0 -6px -4px 0}#pond1 .raft .log{--h:38px;font-size:11px}.raft .log{--h:40px;font-size:11px}
   .play{top:84px}.reed{display:none}
   .three{grid-template-columns:minmax(0,1fr)}.three>*{padding:18px 16px}.pick td,.pick th{padding-inline:4px}
   .how .land{margin-top:88px}.wide{display:none}.slim{display:block}.how .dip{clip-path:var(--slim)}.how .raft{--trip:-48px;left:346px;bottom:calc(100% - 23px)}.how .raft .bv{width:104px;margin:0 -6px -4px 0}.how .raft .log{--h:40px;font-size:11px}.how .raft .log::after{right:52px;width:40px;height:38px}
@@ -236,5 +239,7 @@ footer .brand{margin:0 12px 0 0;font-weight:400}footer .brand:hover{text-decorat
   .close .land{margin-top:120px}#pond2 .pond,#pond3 .pond{width:900px;margin-left:calc(50% - 450px)}.nap{--go:32px;left:calc(50% - 120px);width:240px;bottom:calc(100% - 36px)}
   footer p{margin:6px 0 0;width:100%}
 }
+/* A phone has no room for the raft between two banks, so there the water runs from edge to edge. */
+@media(max-width:480px){.solo{display:block}.duo{display:none}#pond1 .dip{clip-path:var(--solo)}#pond1 .pond{margin-left:calc(50% - 323px)}#pond1 .raft{--trip:-66px;left:168px;right:auto}}
 @media(max-width:350px){.dhead .ub{display:none}.stat .n{font-size:20px}.stat .d,.stat .muted{font-size:11px;letter-spacing:-.01em}.build .stat{padding-inline:9px}.w7 .stat{padding:8px 6px}.w7 .stat .n{font-size:15px}.scr{font-size:12px}.pick td,.pick th{padding-inline:2px}.pick .sort{display:none}.w7 .spec{font-size:13px}.w7 td,.w7 th{padding-inline:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.play{display:none}}

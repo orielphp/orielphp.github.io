@@ -12,15 +12,15 @@ def sentence(s):
 prompt='\n'.join(sentence(s) for s in re.split(r'(?<=\.) (?=[A-Z])',PROMPT))
 assert ' '.join(html.unescape(re.sub('<[^>]+>','',prompt)).split())==PROMPT
 
-def pond(n,x0,x1,d,front=False):
+def pond(n,x0,x1,d,m=150,front=False):
     """The ground is one line. It dips at x0, holds water, and climbs out at x1. y=0 is the ground, the water line is y=16.
-    The front copy is the same water, half clear, laid over whatever floats in it."""
-    m=min(150,(x1-x0)/3); basin=f'M{x0} 0C{x0+m*.5:.0f} 0 {x0+m*.35:.0f} {d} {x0+m:.0f} {d}H{x1-m:.0f}C{x1-m*.35:.0f} {d} {x1-m*.5:.0f} 0 {x1} 0'
+    The front copy is the same water, half clear, laid over whatever floats in it. m is how far a bank reaches in."""
+    m=min(m,(x1-x0)/3); basin=f'M{x0} 0C{x0+m*.5:.0f} 0 {x0+m*.35:.0f} {d} {x0+m:.0f} {d}H{x1-m:.0f}C{x1-m*.35:.0f} {d} {x1-m*.5:.0f} 0 {x1} 0'
     wave=f'M{x0-80} 16'+'q20-9 40 0t40 0'*((x1-x0+160)//80+1)
     body=wave+f'V{d+20}H{x0-80}Z'
     c=f'pc{n}{"f" if front else ""}'
     o=f'<svg class="art pond{" over" if front else ""}" viewBox="0 -4 1440 {d+12}" aria-hidden="true"><clipPath id="{c}"><path d="{basin}Z"/></clipPath><g clip-path="url(#{c})"><path class="wa drift" d="{body}"/>'
-    w=min(x1-x0,940)
+    w=600 if n=='w' else x1-x0
     if front:
         cur=''.join(f'<path class="wc" d="M{x1-w+w*a:.0f} {d*b:.0f}q10-6 20 0t20 0{"t20 0t20 0" if i%2 else ""}"/>' for i,(a,b) in enumerate(((.2,.55),(.42,.76),(.64,.5),(.76,.7))))
         o+=cur
@@ -28,12 +28,16 @@ def pond(n,x0,x1,d,front=False):
     def reed(x,k): return '<g class="reed">'+''.join(f'<path class="gr thin" d="M{x+dx*k} -2Q{x+dx*k} {-h*.6:.0f} {x+(dx+lean)*k} {-h}"/><rect class="d thin" x="{x+(dx+lean)*k-6}" y="{-h-26}" width="12" height="30" rx="6" transform="rotate({k*lean*.9:.0f} {x+(dx+lean)*k} {-h})"/>' for dx,h,lean in((0,52,-6),(20,34,8)))+f'{beaver.leaf(x-10*k,-3,-34*k,.95)}{beaver.leaf(x+30*k,-3,30*k,.8,1)}</g>'
     reeds='' if n in (1,'w') else reed(x0-46,-1)+reed(x1+44,1)
     return o+f'<path class="wl drift" d="{wave}"/></g><path class="gr" d="M-1400 0H{x0}{basin[len(f"M{x0} 0"):]}H2840"/>{reeds}</svg>'
-def dip(x0,x1,d):
+def dip(x0,x1,d,m=150):
     """The clip for whatever floats in a pond: open air above the ground line and, below it, only the basin. In % of the pond's box, so it scales with it."""
-    m=min(150,(x1-x0)/3); cub=lambda a,b,c,e,t:(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*e
+    m=min(m,(x1-x0)/3); cub=lambda a,b,c,e,t:(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*e
     side=[(cub(0,m*.5,m*.35,m,t/8),cub(0,0,d,d,t/8)) for t in range(9)]
     pts=[(-1440,-900),(2880,-900),(2880,0)]+[(x1-x,y) for x,y in side]+[(x0+x,y) for x,y in side[::-1]]+[(-1440,0)]
     return 'polygon('+','.join(f'{x/14.4:.2f}% {(y+4)/(d+12)*100:.1f}%' for x,y in pts)+')'
+def shore(d,m):
+    """A left bank on its own, its top at x=0, that covers the pond behind it."""
+    c=f'0C{m*.5:.0f} 0 {m*.35:.0f} {d} {m} {d}'
+    return f'<svg class="art pond shore" viewBox="0 -4 1440 {d+12}" aria-hidden="true"><path fill="#fff" d="M-3000 0H{c}v10H-3000Z"/><path class="gr" d="M-3000 0H{c}"/></svg>'
 def lodge():
     """Logs stacked by length, sawn ends and chewed ends taking turns on each side."""
     o=''
@@ -55,7 +59,7 @@ SPARK='<svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-h
 STAT=f'<p class="muted">Tasks done</p><p class="n">7</p><p class="d">10 still open <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></p>{SPARK}'
 CHART='<div class="chart" role="img" aria-label="Bar chart: 3, 5, 4, 8, 6 and 9 projects from May to October"><span class="ax">'+''.join(f'<i style="--y:{v}">{v}</i>' for v in (0,2,4,6,8))+'</span>'+''.join(f'<b style="--v:{v}"><span>{m}</span></b>' for v,m in zip((3,5,4,8,6,9),'May Jun Jul Aug Sep Oct'.split()))+'</div>'
 PAW='<svg class="bv" viewBox="-17 -19 34 38" aria-hidden="true"><path class="d" d="M-14 -8V6a14 14 0 0 0 28 0V-8a8 8 0 0 0-8-8H-6a8 8 0 0 0-8 8Z"/><path class="h" d="M-5 5v8M5 5v8"/></svg>'
-PONDS=(('w',-1400,660,116),(1,30,970,116),(2,270,1170,118),(3,450,1330,120),('n',425,1015,118),('m',425,1015,118))
+PONDS=(('w',-3000,660,116,95),(1,30,970,116),(2,270,1170,118),(3,450,1330,120),('n',425,1015,118),('m',425,1015,118))
 s=(HERE/'page.html').read_text('utf-8')
 # Every period is a multiple of 2.2s and every beaver owns its own moment in it, so no two in a section blink together.
 turn=itertools.count()
@@ -67,7 +71,7 @@ def blinking(m):
 s=re.sub(r'\{\{b:(\w+)\}\}',blinking,s)
 REP={'site':SITE,'docs':'https://oriel.mintlify.site','ghv':'https://github.com/orielphp/vue3','gh':'https://github.com/orielphp/oriel','sort':SORT,'chart':CHART,'prompt':prompt,'stat':STAT,'lodge':lodge(),'trunk':trunk(),'paw':PAW}
 for p in PONDS: REP[f'pond{p[0]}']=pond(*p); REP[f'pond{p[0]}f']=pond(*p,front=True)
-REP|={**{f'dip{p[0]}':dip(*p[1:]) for p in PONDS}}
+REP|={'shore':shore(116,95),**{f'dip{p[0]}':dip(*p[1:]) for p in PONDS}}
 for a,b in REP.items(): s=s.replace('{{%s}}'%a,b)
 assert '{{' not in s
 shutil.copytree(HERE/'static',OUT,dirs_exist_ok=True); (OUT/'.nojekyll').touch()
